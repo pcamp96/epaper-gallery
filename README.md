@@ -51,6 +51,7 @@ The server processes your images and serves them to the frame.
 ### Running the Server
 
 1. **Build and Run with Docker Compose**:
+Use the docker-compose.yml file at the root of the repository to launch the Docker container using Compose.
     
     ```bash
     docker-compose up --build
@@ -60,6 +61,16 @@ The server processes your images and serves them to the frame.
     
     *Note: The server generates a JSON index at `http://<server-ip>:8080/eink/eink_images.json`. The image URLs in this JSON are relative paths (e.g., `/eink/image.bin`). The Arduino firmware handles appending the server IP.*
     
+2. **Build and Run with Docker CLI**:
+Instead of using Docker Compose, you can use Docker-CLI to launch the container. The container will be kept up to date on both Docker Hub as well as GitHub's Container Registry.
+
+    ```bash
+    docker run -d --name eink-server -p 8080:8080 -v /path/to/your/gallery:/app/gallery -v /path/to/your/eink:/app/eink ghcr.io/pcamp96/epaper-gallery:latest
+    ```
+    ```bash
+    docker run -d --name eink-server -p 8080:8080 -v /path/to/your/gallery:/app/gallery -v /path/to/your/eink:/app/eink pcamp96/epaper-gallery:latest
+    ```
+
 
 The server is now running on port **8080**.
 
