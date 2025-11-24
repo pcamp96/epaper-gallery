@@ -1,0 +1,7 @@
+baseURL = 'https://pcamp96.github.io/epaper-gallery/'
+languageCode = 'en-us'
+title = 'ePaper Gallery'
+theme = 'ananke'
+
+[params]
+  description = "A DIY digital photo frame using a Waveshare 7.3\" ACeP E-Ink display and an Arduino R4 WiFi."

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head><script src="/epaper-gallery/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=epaper-gallery/livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>ePaper Gallery | ePaper Gallery</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="A DIY digital photo frame using a Waveshare 7.3&#34; ACeP E-Ink display and an Arduino R4 WiFi.">
+    <meta name="generator" content="Hugo 0.152.2">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    
+
+    
+<link rel="stylesheet" href="/epaper-gallery/ananke/css/main.min.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+    
+      <link href="/epaper-gallery/index.xml" rel="alternate" type="application/rss+xml" title="ePaper Gallery" />
+      <link href="/epaper-gallery/index.xml" rel="feed" type="application/rss+xml" title="ePaper Gallery" />
+      
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/epaper-gallery/">
+    
+
+    <meta property="og:url" content="http://localhost:1313/epaper-gallery/">
+  <meta property="og:site_name" content="ePaper Gallery">
+  <meta property="og:title" content="ePaper Gallery">
+  <meta property="og:description" content="A DIY digital photo frame using a Waveshare 7.3&#34; ACeP (7-Color) E-Ink display and an Arduino R4 WiFi. The Arduino fetches images from a self-hosted Python server running in Docker, which automatically processes photo files into compatible BIN files as well as resizes your photos to fit the e-ink display’s resolution.
+Features 7-Color E-Ink Display: Vibrant, paper-like quality. WiFi Connected: Fetches new images wirelessly. Smart Processing: The server automatically resizes and formats images to fit the screen (no cropping!). Smart Shuffle: Remembers recent images to avoid repetition. Deep Sleep: The Arduino sleeps between updates to save power. Custom Splash Screen: Display your own logo or image on boot. Dockerized Server: Easy to deploy on any machine (Raspberry Pi, NAS, VPS). Hardware Required Microcontroller: Arduino R4 WiFi (or any ESP32-S3 board, code may need slight adaptation). Raspberry Pi Zero 2 W support coming in a future update Display: Waveshare 7.3inch ACeP e-Paper HAT (F). Connection: SPI Interface (7 wires). Wiring (Arduino R4 WiFi) Display Pin Arduino Pin Function VCC 5V Power GND GND Ground DIN D11 MOSI CLK D13 SCK CS D10 Chip Select DC D9 Data/Command RST D8 Reset BUSY D7 Busy Signal [!IMPORTANT] Ensure the display switch is set to “0” (if applicable) or 4-wire SPI. Waveshare recommends using 5V power for the display. The display also supports 3.3V logic, but 5V logic is fine for the R4 WiFi. Check Waveshare’s documentation if you need help with wiring.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="website">
+
+  <meta itemprop="name" content="ePaper Gallery">
+  <meta itemprop="description" content="A DIY digital photo frame using a Waveshare 7.3&#34; ACeP (7-Color) E-Ink display and an Arduino R4 WiFi. The Arduino fetches images from a self-hosted Python server running in Docker, which automatically processes photo files into compatible BIN files as well as resizes your photos to fit the e-ink display’s resolution.
+Features 7-Color E-Ink Display: Vibrant, paper-like quality. WiFi Connected: Fetches new images wirelessly. Smart Processing: The server automatically resizes and formats images to fit the screen (no cropping!). Smart Shuffle: Remembers recent images to avoid repetition. Deep Sleep: The Arduino sleeps between updates to save power. Custom Splash Screen: Display your own logo or image on boot. Dockerized Server: Easy to deploy on any machine (Raspberry Pi, NAS, VPS). Hardware Required Microcontroller: Arduino R4 WiFi (or any ESP32-S3 board, code may need slight adaptation). Raspberry Pi Zero 2 W support coming in a future update Display: Waveshare 7.3inch ACeP e-Paper HAT (F). Connection: SPI Interface (7 wires). Wiring (Arduino R4 WiFi) Display Pin Arduino Pin Function VCC 5V Power GND GND Ground DIN D11 MOSI CLK D13 SCK CS D10 Chip Select DC D9 Data/Command RST D8 Reset BUSY D7 Busy Signal [!IMPORTANT] Ensure the display switch is set to “0” (if applicable) or 4-wire SPI. Waveshare recommends using 5V power for the display. The display also supports 3.3V logic, but 5V logic is fine for the R4 WiFi. Check Waveshare’s documentation if you need help with wiring.">
+  <meta itemprop="datePublished" content="2023-11-24T12:00:00-06:00">
+  <meta itemprop="dateModified" content="2023-11-24T12:00:00-06:00">
+  <meta itemprop="wordCount" content="606">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ePaper Gallery">
+  <meta name="twitter:description" content="A DIY digital photo frame using a Waveshare 7.3&#34; ACeP (7-Color) E-Ink display and an Arduino R4 WiFi. The Arduino fetches images from a self-hosted Python server running in Docker, which automatically processes photo files into compatible BIN files as well as resizes your photos to fit the e-ink display’s resolution.
+Features 7-Color E-Ink Display: Vibrant, paper-like quality. WiFi Connected: Fetches new images wirelessly. Smart Processing: The server automatically resizes and formats images to fit the screen (no cropping!). Smart Shuffle: Remembers recent images to avoid repetition. Deep Sleep: The Arduino sleeps between updates to save power. Custom Splash Screen: Display your own logo or image on boot. Dockerized Server: Easy to deploy on any machine (Raspberry Pi, NAS, VPS). Hardware Required Microcontroller: Arduino R4 WiFi (or any ESP32-S3 board, code may need slight adaptation). Raspberry Pi Zero 2 W support coming in a future update Display: Waveshare 7.3inch ACeP e-Paper HAT (F). Connection: SPI Interface (7 wires). Wiring (Arduino R4 WiFi) Display Pin Arduino Pin Function VCC 5V Power GND GND Ground DIN D11 MOSI CLK D13 SCK CS D10 Chip Select DC D9 Data/Command RST D8 Reset BUSY D7 Busy Signal [!IMPORTANT] Ensure the display switch is set to “0” (if applicable) or 4-wire SPI. Waveshare recommends using 5V power for the display. The display also supports 3.3V logic, but 5V logic is fine for the R4 WiFi. Check Waveshare’s documentation if you need help with wiring.">
+
+	
+  </head><body class="ma0 avenir bg-near-white development">
+
+    
+
+  <header>
+    <div class="pb3-m pb6-l bg-black">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/epaper-gallery/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        ePaper Gallery
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+      <div class="tc-l pv3 ph3 ph4-ns">
+        <h1 class="f2 f-subheadline-l fw2 light-silver mb0 lh-title">
+          ePaper Gallery
+        </h1>
+        
+      </div>
+    </div>
+  </header>
+
+
+    <main class="pb7" role="main">
+      
+  <article class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links mid-gray">
+    <p>A DIY digital photo frame using a <a href="https://www.amazon.com/dp/B0BMQ83W7W">Waveshare 7.3&quot; ACeP (7-Color) E-Ink display</a> and an <a href="https://www.amazon.com/Arduino-UNO-WiFi-ABX00087-Bluetooth/dp/B0C8V88Z9D/">Arduino R4 WiFi</a>. The Arduino fetches images from a self-hosted Python server running in Docker, which automatically processes photo files into compatible BIN files as well as resizes your photos to fit the e-ink display’s resolution.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>7-Color E-Ink Display</strong>: Vibrant, paper-like quality.</li>
+<li><strong>WiFi Connected</strong>: Fetches new images wirelessly.</li>
+<li><strong>Smart Processing</strong>: The server automatically resizes and formats images to fit the screen (no cropping!).</li>
+<li><strong>Smart Shuffle</strong>: Remembers recent images to avoid repetition.</li>
+<li><strong>Deep Sleep</strong>: The Arduino sleeps between updates to save power.</li>
+<li><strong>Custom Splash Screen</strong>: Display your own logo or image on boot.</li>
+<li><strong>Dockerized Server</strong>: Easy to deploy on any machine (Raspberry Pi, NAS, VPS).</li>
+</ul>
+<h2 id="hardware-required">Hardware Required</h2>
+<ul>
+<li><strong>Microcontroller</strong>: Arduino R4 WiFi (or any ESP32-S3 board, code may need slight adaptation).
+<ul>
+<li>Raspberry Pi Zero 2 W support coming in a future update</li>
+</ul>
+</li>
+<li><strong>Display</strong>: Waveshare 7.3inch ACeP e-Paper HAT (F).</li>
+<li><strong>Connection</strong>: SPI Interface (7 wires).</li>
+</ul>
+<h3 id="wiring-arduino-r4-wifi">Wiring (Arduino R4 WiFi)</h3>
+<table>
+  <thead>
+      <tr>
+          <th>Display Pin</th>
+          <th>Arduino Pin</th>
+          <th>Function</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>VCC</strong></td>
+          <td>5V</td>
+          <td>Power</td>
+      </tr>
+      <tr>
+          <td><strong>GND</strong></td>
+          <td><strong>GND</strong></td>
+          <td>Ground</td>
+      </tr>
+      <tr>
+          <td><strong>DIN</strong></td>
+          <td><strong>D11</strong></td>
+          <td>MOSI</td>
+      </tr>
+      <tr>
+          <td><strong>CLK</strong></td>
+          <td><strong>D13</strong></td>
+          <td>SCK</td>
+      </tr>
+      <tr>
+          <td><strong>CS</strong></td>
+          <td><strong>D10</strong></td>
+          <td>Chip Select</td>
+      </tr>
+      <tr>
+          <td><strong>DC</strong></td>
+          <td><strong>D9</strong></td>
+          <td>Data/Command</td>
+      </tr>
+      <tr>
+          <td><strong>RST</strong></td>
+          <td><strong>D8</strong></td>
+          <td>Reset</td>
+      </tr>
+      <tr>
+          <td><strong>BUSY</strong></td>
+          <td><strong>D7</strong></td>
+          <td>Busy Signal</td>
+      </tr>
+  </tbody>
+</table>
+<blockquote>
+<p>[!IMPORTANT]
+Ensure the display switch is set to &ldquo;0&rdquo; (if applicable) or 4-wire SPI.
+Waveshare recommends using 5V power for the display. The display also supports 3.3V logic, but 5V logic is fine for the R4 WiFi.
+Check <a href="https://www.waveshare.com/wiki/7.3inch_e-Paper_HAT_(F)_Manual#Working_With_Arduino">Waveshare&rsquo;s documentation</a> if you need help with wiring.</p>
+</blockquote>
+<hr>
+<h2 id="1-server-setup-docker">1. Server Setup (Docker)</h2>
+<p>The server processes your images and serves them to the frame.</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Docker &amp; Docker Compose installed.</li>
+</ul>
+<h3 id="running-the-server">Running the Server</h3>
+<ol>
+<li>
+<p><strong>Build and Run with Docker Compose</strong>:
+Use the docker-compose.yml file at the root of the repository to launch the Docker container using Compose.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker-compose up --build
+</span></span></code></pre></div><p>The server will start on port <code>8080</code>.</p>
+<p><em>Note: The server generates a JSON index at <code>http://&lt;server-ip&gt;:8080/eink/eink_images.json</code>. The image URLs in this JSON are relative paths (e.g., <code>/eink/image.bin</code>). The Arduino firmware handles appending the server IP.</em></p>
+</li>
+<li>
+<p><strong>Build and Run with Docker CLI</strong>:
+Instead of using Docker Compose, you can use Docker-CLI to launch the container. The container will be kept up to date on both Docker Hub as well as GitHub&rsquo;s Container Registry.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d --name eink-server -p 8080:8080 -v /path/to/your/gallery:/app/gallery -v /path/to/your/eink:/app/eink ghcr.io/pcamp96/epaper-gallery:latest
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d --name eink-server -p 8080:8080 -v /path/to/your/gallery:/app/gallery -v /path/to/your/eink:/app/eink pcamp96/epaper-gallery:latest
+</span></span></code></pre></div></li>
+</ol>
+<p>The server is now running on port <strong>8080</strong>.</p>
+<ul>
+<li><strong>Image Index</strong>: <code>http://&lt;server-ip&gt;:8080/eink/eink_images.json</code></li>
+<li><strong>Processed Images</strong>: <code>http://&lt;server-ip&gt;:8080/eink/</code></li>
+</ul>
+<hr>
+<h2 id="2-firmware-setup-arduino">2. Firmware Setup (Arduino)</h2>
+<ol>
+<li>
+<p>Open <code>firmware_arduino/firmware_arduino.ino</code> in the Arduino IDE.</p>
+</li>
+<li>
+<p>Install the required libraries via Library Manager:</p>
+<ul>
+<li><code>Arduino_JSON</code></li>
+<li><code>WiFiS3</code> (should be built-in for R4 WiFi)</li>
+</ul>
+</li>
+<li>
+<p>Open <code>firmware_arduino/secrets.h</code> and configure:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#66d9ef">char</span> ssid[] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;YOUR_WIFI_SSID&#34;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#66d9ef">char</span> pass[] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;YOUR_WIFI_PASSWORD&#34;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#66d9ef">char</span> server_ip[] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;YOUR_SERVER_IP&#34;</span>; <span style="color:#75715e">// Your server&#39;s IP
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#66d9ef">int</span> server_port <span style="color:#f92672">=</span> <span style="color:#ae81ff">8080</span>;             <span style="color:#75715e">// Port from docker-compose
+</span></span></span></code></pre></div></li>
+<li>
+<p>Upload the sketch to your Arduino R4 WiFi.</p>
+</li>
+</ol>
+<hr>
+<h2 id="3-customization">3. Customization</h2>
+<h3 id="update-interval">Update Interval</h3>
+<p>The code by default will only update the image very hour, but you can change this by modifying a single line in <code>firmware_arduino/firmware_arduino.ino</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#66d9ef">unsigned</span> <span style="color:#66d9ef">long</span> SLEEP_SECONDS <span style="color:#f92672">=</span> <span style="color:#ae81ff">3600</span>; <span style="color:#75715e">// 1 hour
+</span></span></span></code></pre></div><p>There are suggested refresh times in the code, but you can use any value you want.</p>
+<h3 id="custom-splash-screen">Custom Splash Screen</h3>
+<p>You can &ldquo;bake&rdquo; a custom splash screen into the firmware so it displays instantly on boot without WiFi.</p>
+<ol>
+<li>
+<p>Place a file named <code>splash.png</code> in your <code>gallery</code> folder on the server.</p>
+</li>
+<li>
+<p>Let the server process it (it generates <code>splash.bin</code> in the <code>eink</code> folder).</p>
+</li>
+<li>
+<p>Run the generator script from the root of the repository to create a C header:
+This creates <code>firmware_arduino/splash.h</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Adjust path to where the processed splash.bin is</span>
+</span></span><span style="display:flex;"><span>python3 generate_splash_header.py /path/to/splash.bin
+</span></span></code></pre></div></li>
+<li>
+<p>Make sure in <code>firmware_arduino.ino</code> that the following line is uncommented:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;splash.h&#34;</span><span style="color:#75715e">
+</span></span></span></code></pre></div></li>
+<li>
+<p>Re-upload the sketch.</p>
+</li>
+</ol>
+
+  </article>
+
+  
+  
+  
+  
+  
+
+  
+
+    </main>
+    <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://localhost:1313/epaper-gallery/" >
+    &copy;  ePaper Gallery 2025 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>
