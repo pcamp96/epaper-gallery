@@ -1,0 +1,6 @@
+DOCKER_PUBLISH.md
+.DS_Store
+__pycache__/
+*.pyc
+publish.sh
+walkthrough.md

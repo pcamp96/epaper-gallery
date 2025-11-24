@@ -1,0 +1,11 @@
+gallery/
+firmware/
+firmware_arduino/
+.git/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+DOCKER_PUBLISH.md
+publish.sh
+walkthrough.md

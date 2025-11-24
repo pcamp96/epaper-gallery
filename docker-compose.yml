@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  frame-server:
+    image: pcamp96/epaper-gallery:latest
+    container_name: epaper-gallery
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./gallery:/srv/frame/gallery
